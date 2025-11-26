@@ -309,7 +309,7 @@ Die Jest-Konfiguration umfasst:
 **Test-Struktur:**
 
 - `getAll()` - Alle Items abrufen
-- `findUnique()` - Einzelnes Item finden
+- `create()` - Erstellen eines Items
 - `update()` - Item aktualisieren
 - `delete()` - Item löschen
 - `errorMessageHandler()` - Fehlerbehandlung
