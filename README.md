@@ -192,7 +192,7 @@ Die Anwendung verwendet eine intelligente Proxy-Konfiguration für vereinfachte 
 - **Entwicklung**: `http://localhost:3001`
 - **Produktion**: `https://your-domain.com`
 
-### Endpoints-Backend
+### Endpoints
 
 | Method   | Endpoint Frontend   | Endpoint Backend | Beschreibung         | Validierung              |
 |----------|---------------------|------------------|----------------------|--------------------------|
