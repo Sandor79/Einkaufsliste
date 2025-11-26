@@ -25,8 +25,6 @@ router.route('/').post(async (req: Request, res: Response) => {
   const {name} = req.body;
   const result = await ShoppingItemService.create(name);
 
-  console.log({result});
-
   return responseHandler(res, result);
 })
 
