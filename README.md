@@ -277,8 +277,7 @@ Die Anwendung verwendet eine intelligente Proxy-Konfiguration für vereinfachte 
 ``` json
 {
   "success": false,
-  "error": "Fehlerbeschreibung",
-  "details": "Zusätzliche Fehlerinformationen"
+  "error": "Fehlerbeschreibung"
 }
 ```
 
