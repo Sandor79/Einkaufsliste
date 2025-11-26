@@ -53,7 +53,7 @@
     --shadow-text: 2px 2px 4px rgba(0, 0, 0, 0.3);
 
     /* Breiten */
-    --max-width: 800px;
+    --max-width: unset;
 }
 
 
@@ -376,5 +376,11 @@ body {
 
     .modal {
         padding: 0 var(--space-3);
+    }
+}
+
+@media (min-width: 1024px) {
+    :root {
+        --max-width: 1000px;
     }
 }

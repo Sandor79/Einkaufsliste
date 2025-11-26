@@ -1,8 +1,8 @@
 import {useState, useEffect} from 'react';
 import {Modal} from './components/MessageModal';
-import './App.css';
+import './assets/App.css';
 import {useShoppingAPI} from "./hooks/useShoppingAPI.tsx";
-import {ShoppingList} from "./components/ShopingList.tsx";
+import {ShoppingList} from "./components/ShoppingList.tsx";
 
 const App = () => {
   const {items, loading, error, success, addItem, toggleItem, deleteItem, clearMessages} = useShoppingAPI();

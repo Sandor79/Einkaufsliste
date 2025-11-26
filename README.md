@@ -38,16 +38,22 @@ TypeScript im Frontend und Express.js mit MongoDB im Backend.
 - **npm** (Package Manager)
 - **ts-node**: 10.9.2
 - **ts-jest**: 29.4.5
+- **tsx**: 4.20.6 (TypeScript Execute)
 
 ## 📁 Projektstruktur
-
 ```
+
 Einkaufsliste/
 ├── .env                               # Umgebungsvariablen
+├── .gitignore                         # Git Ignore-Regeln
 ├── frontend/                          # React Frontend
+│   ├── dist/                          # Build-Ausgabe
+│   ├── node_modules/                  # Abhängigkeiten
 │   ├── public/
 │   │   └── favicon.svg                # Favicon der Applikation
 │   ├── src/
+│   │   ├── assets/
+│   │   │   └── App.css                # Styling
 │   │   ├── components/
 │   │   │   ├── MessageModal.tsx       # Nachrichten-Komponente
 │   │   │   └── ShoppingList.tsx       # Einkaufslisten-Komponente
@@ -56,27 +62,29 @@ Einkaufsliste/
 │   │   ├── types/
 │   │   │   └── index.ts               # TypeScript-Definitionen
 │   │   ├── App.tsx                    # Hauptkomponente
-│   │   ├── App.css                    # Styling
 │   │   └── main.tsx                   # App-Einstiegspunkt
-│   ├── index.html
-│   ├── package.json
-│   ├── tsconfig.json
-│   └── vite.config.ts
-│
+│   ├── index.html                     # HTML-Template
+│   ├── package.json                   # Frontend-Abhängigkeiten
+│   ├── tsconfig.json                  # TypeScript-Konfiguration
+│   └── vite.config.ts                 # Vite-Konfiguration
 └── backend/                           # Express.js Backend
+    ├── dist/                          # Kompilierte TypeScript-Dateien
+    ├── node_modules/                  # Abhängigkeiten
     ├── src/
-    │   ├── resources/items/
+    │   ├── resources/
+    │   │   └── items/
     │   │   ├── items.interface.ts     # TypeScript-Interfaces
-    │   │   ├── items.model.ts         # MongoDB-Modell
-    │   │   ├── items.routes.ts        # API-Routen
+    │   │       ├── items.model.ts     # Mongoose-Model
+    │   │       ├── items.routes.ts    # Express-Routen
     │   │   ├── items.service.ts       # Business-Logik
-    │   │   └── items.validator.ts     # Datenvalidierung
+    │   │       └── items.validator.ts # Validierungslogik
     │   └── server.ts                  # Server-Einstiegspunkt
-    ├── tests/                         # Test-Dateien
-    │   └── items.service.test.ts      # Unit-Tests für Service
+    ├── tests/
+    │   ├── items.service.test.ts      # Service-Tests
+    │   └── items.validator.test.ts    # Validator-Tests
     ├── jest.config.js                 # Jest-Konfiguration
-    ├── package.json
-    └── tsconfig.json
+    ├── package.json                   # Backend-Abhängigkeiten
+    └── tsconfig.json                  # TypeScript-Konfiguration
 ```
 
 ## ⚙️ Installation & Setup
@@ -92,7 +100,7 @@ Einkaufsliste/
 1. **Projekt klonen und Verzeichnis wechseln**
 
 ```bash
-    git clone <repository-url>
+    git clone git@github.com:Sandor79/Einkaufsliste.git
     cd Einkaufsliste
 ```
 
@@ -112,7 +120,7 @@ Einkaufsliste/
 
 ### Umgebungsvariablen konfigurieren
 
-Die Datei im Hauptverzeichnis anpassen: `.env`
+Die Datei im Hauptverzeichnis anpassen/erstellen: `.env`
 
 ``` 
 # MongoDB Verbindung
@@ -132,7 +140,7 @@ FRONTEND_PORT=3000
 
 ```bash
     cd backend
-    npm run dev
+    npm run dev:backend
 ```
 
 _Backend läuft auf: [http://localhost:3001](http://localhost:3001)_
@@ -158,28 +166,8 @@ _Frontend läuft auf: [http://localhost:3000](http://localhost:3000)_
 
 ```bash 
     cd backend
-    npx tsc
+    npm run build:backend
 ```
-
-### 3. Entwicklungsserver starten
-
-**Terminal 1 - Backend starten:**
-
-```bash
-    cd backend
-    npm run dev
-```
-
-Backend läuft auf: `http://localhost:3001`
-
-**Terminal 2 - Frontend starten:**
-
-```bash
-    cd frontend
-    npm run dev
-```
-
-Frontend läuft auf: `http://localhost:3000`
 
 ## 🔄 Proxy-Architektur
 
@@ -316,8 +304,8 @@ Das Backend enthält Unit-Tests mit Jest:
 
 ```bash
     cd backend
-    npm test          # Unit-Tests ausführen
-    npm run test:cov  # Tests mit Coverage-Bericht
+    npm test               # Unit-Tests ausführen
+    npm run test:coverage  # Tests mit Coverage-Bericht
 ```
 
 ### Test-Coverage
@@ -384,9 +372,9 @@ App.tsx (Root Component)
 
 Die Anwendung ist für alle Gerätegrößen optimiert:
 
-- **Desktop** (> 1024px): Volle Breite mit Sidebar-ähnlichem Layout
+- **Desktop** (> 1024px): Maximale Breite von 1000px
 - **Tablet** (768px - 1024px): Kompakte Darstellung mit optimierten Abständen
-- **Mobile** (< 768px): Vertikales Layout mit touch-freundlichen Buttons
+- **Mobile** (< 768px): Layout mit touch-freundlichen Buttons
 
 **CSS-Features:**
 
@@ -398,7 +386,7 @@ Die Anwendung ist für alle Gerätegrößen optimiert:
 ## 🚀 Deployment
 
 - Build für Produktion: `npm run build:frontend` im frontend-Verzeichnis
-- Backend Build: TypeScript-Kompilierung mit `tsc`
+- Backend Build: TypeScript-Kompilierung mit `npm run build:backend`
 
 ### Produktions-Build erstellen
 
@@ -406,29 +394,17 @@ Die Anwendung ist für alle Gerätegrößen optimiert:
 
 ```bash
     cd backend
-    npm run build    # TypeScript kompilieren
-    npm start        # Produktionsserver starten
+    npm run build:backend    # TypeScript kompilieren
+    npm start:backend        # Produktionsserver starten
 ```
 
 **Frontend:**
 
 ```bash
     cd frontend
-    npm run build    # Vite-Build erstellen
+    npm run build:frontend    # Vite-Build erstellen
+    npm start:frontend        # Produktionsserver starten
 ```
-
-### Umgebungsvariablen für Produktion
-
-**Backend (.env.production):**
-
-```
-BACKEND_PORT=3001
-MONGODB_URI=mongodb://your-production-db:27017/shoppinglist
-NODE_ENV=production
-```
-
-**Frontend (Build-time Variablen):**
-Über Vite's Environment Variables konfigurierbar.
 
 ## 💡 Entwicklungshinweise & Best Practices
 
@@ -436,7 +412,7 @@ NODE_ENV=production
 
 - **TypeScript strikt mode** für volle Type-Safety
 - **ESLint/Prettier** Integration empfohlen
-- **Komponenten-Tests** mit React Testing Library
+- **Tests** Testing Library, um Backend-Funktionalitäten zu testen
 - **API-Interface-Definitionen** für konsistente Datenstrukturen
 
 ### Entwicklungsworkflow
@@ -446,26 +422,8 @@ NODE_ENV=production
 3. **Proxy-Konfiguration** prüfen: `/api/` → Backend-Port
 4. **Responsive Testing** auf verschiedenen Geräten
 
-### Debugging-Tipps
-
-- **Frontend-Console**: API-Requests über Proxy verfolgen
-- **Backend-Logs**: Mongoose-Queries und Validierung prüfen
-- **Network Tab**: CORS- und Proxy-Probleme identifizieren
-
 ## 🐛 Bekannte Einschränkungen
 
 - **GET /items/:id** Endpoint ist nicht implementiert (bewusste Entscheidung)
 - **Offline-Funktionalität** aktuell nicht verfügbar
 - **Multi-User-Support** benötigt zusätzliche Authentifizierung und aktuell nicht verfügbar
-
-## 🤝 Beitragen
-
-1. Fork das Repository
-2. Feature-Branch erstellen: `git checkout -b feature/neue-funktion`
-3. Änderungen committen: `git commit -am 'Neue Funktion hinzufügen'`
-4. Branch pushen: `git push origin feature/neue-funktion`
-5. Pull Request erstellen
-
-## 📄 Lizenz
-
-Dieses Projekt steht unter der MIT-Lizenz.
