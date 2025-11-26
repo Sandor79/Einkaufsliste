@@ -1,0 +1,28 @@
+
+{
+  "name": "einkaufsliste",
+  "version": "1.1.0",
+  "description": "Einkaufslisten-Anwendung mit React Frontend und Express Backend",
+  "license": "ISC",
+  "author": "Sandor Halasz",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm run dev:backend -w backend",
+    "dev:frontend": "npm run dev:frontend -w frontend",
+    "build": "npm run build:backend && npm run build:frontend",
+    "build:backend": "npm run build:backend -w backend",
+    "build:frontend": "npm run build:frontend -w frontend",
+    "test": "npm test -w backend",
+    "start": "concurrently \"npm run start:backend\" \"npm run preview -w frontend\"",
+    "start:backend": "npm run start:backend -w backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "typescript": "^5.9.3"
+  }
+}
