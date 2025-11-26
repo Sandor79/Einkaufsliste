@@ -144,6 +144,8 @@ FRONTEND_PORT=3000
 ```
 
 _Backend läuft auf: [http://localhost:3001](http://localhost:3001)_
+
+
 **Terminal 2 - Frontend starten:**
 
 ```bash
