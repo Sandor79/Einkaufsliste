@@ -21,13 +21,6 @@ router.route('/').get(async (req: Request, res: Response) => {
   return responseHandler(res, result);
 })
 
-router.route('/:id').get(async (req: Request, res: Response) => {
-  const id = req.params.id;
-  const result = await ShoppingItemService.findUnique(id);
-
-  return responseHandler(res, result);
-})
-
 router.route('/').post(async (req: Request, res: Response) => {
   const {name} = req.body;
   const result = await ShoppingItemService.create(name);
