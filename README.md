@@ -73,10 +73,10 @@ Einkaufsliste/
     ├── src/
     │   ├── resources/
     │   │   └── items/
-    │   │   ├── items.interface.ts     # TypeScript-Interfaces
+    │   │       ├── items.interface.ts # TypeScript-Interfaces
     │   │       ├── items.model.ts     # Mongoose-Model
     │   │       ├── items.routes.ts    # Express-Routen
-    │   │   ├── items.service.ts       # Business-Logik
+    │   │       ├── items.service.ts   # Business-Logik
     │   │       └── items.validator.ts # Validierungslogik
     │   └── server.ts                  # Server-Einstiegspunkt
     ├── tests/
