@@ -194,25 +194,14 @@ Die Anwendung verwendet eine intelligente Proxy-Konfiguration für vereinfachte 
 
 ### Endpoints-Backend
 
-| Method   | Endpoint     | Beschreibung         | Validierung              |
-|----------|--------------|----------------------|--------------------------|
-| `GET`    | `/items`     | Alle Items abrufen   | -                        |
-| `POST`   | `/items`     | Neues Item erstellen | Name ≥ 3 Zeichen         |
-| `PUT`    | `/items/:id` | Item aktualisieren   | ID + Boolean-Validierung |
-| `DELETE` | `/items/:id` | Item löschen         | ID-Validierung           |
+| Method   | Endpoint Frontend   | Endpoint Backend | Beschreibung         | Validierung              |
+|----------|---------------------|------------------|----------------------|--------------------------|
+| `GET`    | `/api/items`        | `/items`         | Alle Items abrufen   | -                        |
+| `POST`   | `/api/items`        | `/items`         | Neues Item erstellen | Name ≥ 3 Zeichen         |
+| `PUT`    | `/api/items/:id`    | `/items/:id`     | Item aktualisieren   | ID + Boolean-Validierung |
+| `DELETE` | `/api/items/:id`    | `/items/:id`     | Item löschen         | ID-Validierung           |
 
 **Wichtig**: Der Endpoint `GET /items/:id` ist **nicht implementiert** und entfällt bewusst.
-
-### Endpoints-Frontend
-
-| Method   | Endpoint         | Beschreibung         | Validierung              |
-|----------|------------------|----------------------|--------------------------|
-| `GET`    | `/api/items`     | Alle Items abrufen   | -                        |
-| `POST`   | `/api/items`     | Neues Item erstellen | Name ≥ 3 Zeichen         |
-| `PUT`    | `/api/items/:id` | Item aktualisieren   | ID + Boolean-Validierung |
-| `DELETE` | `/api/items/:id` | Item löschen         | ID-Validierung           |
-
-**Wichtig**: Der Endpoint `GET /api/items/:id` ist **nicht implementiert** und entfällt bewusst.
 
 ### Datenformate
 
