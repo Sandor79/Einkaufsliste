@@ -51,6 +51,9 @@
     --shadow-sm: 0 5px 15px rgba(0, 0, 0, 0.1);
     --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.2);
     --shadow-text: 2px 2px 4px rgba(0, 0, 0, 0.3);
+
+    /* Breiten */
+    --max-width: 800px;
 }
 
 
@@ -74,7 +77,7 @@ body {
 /* ===== LAYOUT-KOMPONENTEN ===== */
 /* Hauptcontainer */
 .app {
-    max-width: 800px;
+    max-width: var(--max-width);
     margin: 0 auto;
     padding: var(--space-6);
     min-height: 100vh;
@@ -274,11 +277,16 @@ body {
 
 
 /* ===== MODAL & NACHRICHTEN ===== */
+
 /* Modal Container */
 .modal {
     position: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     bottom: -100%;
-    left: 0;
+    left: auto;
+    right: auto;
     width: 100%;
     padding: 0 var(--space-5);
     z-index: 1000;
@@ -296,6 +304,8 @@ body {
     border: 1px solid transparent;
     border-radius: var(--radius-sm);
     transition: var(--transition-base);
+    width: -webkit-fill-available;
+    max-width: var(--max-width);
 }
 
 .message-display.success {
