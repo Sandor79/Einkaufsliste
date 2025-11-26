@@ -337,7 +337,7 @@ MongoDB Database
 **Validierungsregeln:**
 
 - `isNameValid()`: Name muss String ≥ 3 Zeichen sein
-- `isIdValid()`: ID muss nicht-leerer String sein
+- `isIdValid()`: ID muss ein nicht-leerer String sein
 - `isBoughtValid()`: Bought muss Boolean sein
 
 ### Frontend-Architektur
