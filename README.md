@@ -3,7 +3,7 @@
 ## 📋 Übersicht
 
 Eine moderne Fullstack-Webanwendung zur Verwaltung Ihrer persönlichen Einkaufsliste. Die App kombiniert React mit
-TypeScript im Frontend und Express.js mit MongoDB im Backend.
+TypeScript im Frontend und Express, TypeScript mit MongoDB im Backend.
 
 ## 🚀 Hauptfunktionen
 
